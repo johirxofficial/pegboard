@@ -39,12 +39,12 @@ export const APPS = [
   { id: "messenger", name: "Messenger", icon: "messenger", color: "#00B2FF", cat: "chat", url: "https://www.messenger.com" },
   { id: "telegram", name: "Telegram", icon: "telegram", color: "#26A5E4", cat: "chat", url: "https://web.telegram.org/a/" },
   { id: "discord", name: "Discord", icon: "discord", color: "#5865F2", cat: "chat", url: "https://discord.com/app" },
+  { id: "element", name: "Element", icon: "element", color: "#0DBD8B", cat: "chat", url: "https://app.element.io" },
   { id: "signal", name: "Signal", icon: "signal", color: "#3A76F0", cat: "chat", url: "https://signal.org" },
   { id: "viber", name: "Viber", icon: "viber", color: "#7360F2", cat: "chat", url: "https://www.viber.com" },
   { id: "line", name: "LINE", icon: "line", color: "#00C300", cat: "chat", url: "https://line.me" },
-  { id: "wechat", name: "WeChat", icon: "wechat", color: "#07C160", cat: "chat", url: "https://www.wechat.com" },
-  { id: "skype", name: "Skype", icon: "skype", color: "#0078D4", cat: "chat", url: "https://web.skype.com" },
-  { id: "imo", name: "imo", icon: "imo", color: "#0DBF5F", cat: "chat", url: "https://imo.im" },
+  { id: "wechat", name: "WeChat", icon: "wechat", color: "#07C160", cat: "chat", url: "https://web.wechat.com" },
+  { id: "imo", name: "imo", icon: "imo", color: "#0DBF5F", cat: "chat", url: "https://web.imo.im" },
 
   // Video
   { id: "youtube", name: "YouTube", icon: "youtube", color: "#FF0000", cat: "video", url: "https://www.youtube.com" },
@@ -80,6 +80,7 @@ export const ALIASES = {
   tiktok: "tt",
   youtube: "yt",
   discord: "dc",
+  element: "matrix",
   github: "gh",
   soundcloud: "sc",
 };
