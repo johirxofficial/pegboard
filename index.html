@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pegboard — one drawer for every app</title>
+  <meta name="description" content="A quiet launcher for every social web app. Tap an icon to open it in a new tab. Installs like a real app." />
+
+  <meta name="theme-color" content="#F4F0E6" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="application-name" content="Pegboard" />
+  <meta property="og:title" content="Pegboard — one drawer for every app" />
+  <meta property="og:description" content="Every social app in one quiet drawer. Tap to open in your browser. Installs like a real app." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://johirxofficial.github.io/pegboard/" />
+  <meta property="og:image" content="https://johirxofficial.github.io/pegboard/docs/preview-light.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pegboard" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png" />
+
+  <link rel="preload" href="fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script>
+    try {
+      var saved = localStorage.getItem("pegboard-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Pegboard, reload the drawer">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="currentColor" />
+          <g fill="var(--paper)">
+            <circle cx="7.6" cy="7.6" r="1.25" />
+            <circle cx="12" cy="7.6" r="1.25" />
+            <circle cx="16.4" cy="7.6" r="1.25" />
+            <circle cx="7.6" cy="12" r="1.25" />
+            <circle cx="12" cy="12" r="1.25" />
+            <circle cx="16.4" cy="12" r="1.25" />
+            <circle cx="7.6" cy="16.4" r="1.25" />
+            <circle cx="12" cy="16.4" r="1.25" />
+            <circle cx="16.4" cy="16.4" r="1.25" fill="var(--accent)" />
+          </g>
+        </svg>
+        <span>Pegboard</span>
+      </a>
+
+      <div class="masthead-actions">
+        <button id="installBtn" class="btn" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v10m0 0-3.4-3.4M12 13.5l3.4-3.4M5 16.5V19a1.8 1.8 0 0 0 1.8 1.8h10.4A1.8 1.8 0 0 0 19 19v-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span>Install</span>
+        </button>
+
+        <button id="themeBtn" class="btn btn-icon" type="button" aria-label="Switch color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="console">
+        <div class="clock">
+          <p class="clock-time"><span id="time">--:--</span><span id="meridiem" class="meridiem">AM</span></p>
+          <p class="clock-date" id="date"></p>
+        </div>
+
+        <div class="search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m15.8 15.8 4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          <input id="search" type="search" placeholder="Search apps" autocomplete="off" spellcheck="false" aria-label="Search apps" />
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+          <button id="clearSearch" class="search-clear" type="button" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 7.5 9 9M16.5 7.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+
+        <nav class="filters" aria-label="Filter apps by category">
+          <p class="eyebrow">Filter</p>
+          <div id="chips" class="chips"></div>
+        </nav>
+
+        <section class="pinned" aria-label="Pinned apps">
+          <p class="eyebrow">Pinned</p>
+          <div class="pin-row">
+            <div id="dock" class="dock"></div>
+            <button id="allBtn" class="pin-all" type="button" aria-label="Show every app" title="Show every app">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.2" height="6.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6" /><rect x="13.8" y="4" width="6.2" height="6.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6" /><rect x="4" y="13.8" width="6.2" height="6.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6" /><rect x="13.8" y="13.8" width="6.2" height="6.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+            </button>
+          </div>
+        </section>
+
+        <p class="note">Opens in a new tab.</p>
+      </aside>
+
+      <main class="wall">
+        <div class="wall-head">
+          <h1 id="wallTitle">All apps</h1>
+          <p class="wall-count" id="appCount">38 apps</p>
+        </div>
+
+        <div id="grid" class="grid" aria-label="Apps"></div>
+
+        <div id="empty" class="empty" hidden>
+          <p id="emptyText">Nothing matches your search</p>
+          <button id="emptyClear" class="btn" type="button">Clear search</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="installHelp" class="dialog" aria-labelledby="installTitle" aria-describedby="helpLead">
+    <button id="closeHelp" class="dialog-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    </button>
+    <h2 id="installTitle">Install Pegboard</h2>
+    <p id="helpLead">Pegboard can open in its own window, like an app on your device.</p>
+
+    <div class="help help-ios" hidden>
+      <ol>
+        <li>Open this page in <strong>Safari</strong>.</li>
+        <li>Tap the <strong>Share</strong> button in the toolbar.</li>
+        <li>Choose <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="help help-generic" hidden>
+      <ol>
+        <li>Open the browser menu.</li>
+        <li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+        <li>Confirm. Pegboard opens in its own window from then on.</li>
+      </ol>
+    </div>
+
+    <button id="okHelp" class="btn btn-primary dialog-ok" type="button">Done</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

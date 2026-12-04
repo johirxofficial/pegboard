@@ -1,0 +1,22 @@
+{
+  "name": "pegboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One drawer for every social app. An installable launcher for the social web.",
+  "license": "MIT",
+  "homepage": "https://johirxofficial.github.io/pegboard/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johirxofficial/pegboard.git"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "icons": "node scripts/fetch-icons.mjs",
+    "icons:pwa": "node scripts/make-icons.mjs",
+    "fonts": "node scripts/fetch-fonts.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
