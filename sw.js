@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    The app is online-first: nothing is cached. The worker exists
    so the site stays installable, and it clears caches left by
-   older versions.
+   older versions of Pegboard.
    ============================================================ */
 
 self.addEventListener("install", () => {
@@ -13,7 +13,10 @@ self.addEventListener("install", () => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
-      const keys = await caches.keys();
+      // Only clear caches that belong to Pegboard. This origin may host
+      // other apps with their own service-worker caches.
+      const owned = /^(pegboard|drawer|appdrawer)[-_]/i;
+      const keys = (await caches.keys()).filter((key) => owned.test(key));
       await Promise.all(keys.map((key) => caches.delete(key)));
       await self.clients.claim();
     })()
