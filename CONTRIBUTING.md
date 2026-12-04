@@ -34,7 +34,7 @@ Thanks for taking a look. Pegboard is deliberately small: one page, no framework
 
 Pegboard has a direction: a well-kept workshop pegboard. Warm paper, ink, one rust accent, round peg holes and label-maker monospace. Please keep new UI inside that world.
 
-- No gradients, glows, glassmorphism or coloured shadows.
+- No gradient fills, glows, glassmorphism or coloured shadows.
 - No emoji in interface labels or empty states.
 - Sentence case. No exclamation marks.
 - Four-pixel spacing scale.

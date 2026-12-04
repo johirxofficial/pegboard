@@ -548,7 +548,6 @@ a {
   border: 1px solid var(--tile-border);
   box-shadow: var(--tile-shadow);
   transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
-  will-change: transform;
 }
 
 .app-icon img {

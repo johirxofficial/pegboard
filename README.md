@@ -88,7 +88,7 @@ The site is plain HTML, CSS and JavaScript, so any static host works. This repo 
 
 Pegboard is built with the [unslop](https://github.com/heydamir/unslop) method: find the slop, choose a direction from the product, then fix spacing, colour, icons, copy, type, layout, details and motion in that order.
 
-The direction is a well-kept workshop pegboard. Warm paper, ink, a single rust accent, punched holes and label-maker monospace. An app wall is naturally colourful, so the shell stays quiet; the brand marks do the talking. There are no gradients, glows, glass surfaces, emoji labels or shouty copy.
+The direction is a well-kept workshop pegboard. Warm paper, ink, a single rust accent, punched holes and label-maker monospace. An app wall is naturally colourful, so the shell stays quiet; the brand marks do the talking. There are no gradient fills, glows, glass surfaces, emoji labels or shouty copy.
 
 If you contribute UI, keep the rules:
 
